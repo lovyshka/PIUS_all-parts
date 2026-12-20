@@ -1,4 +1,4 @@
-"""Проверка комплекта G1. Запуск из любого каталога на Python 3."""
+"""Проверка комплекта этапа 1. Запуск из любого каталога на Python 3."""
 import re
 import sys
 import xml.etree.ElementTree as ET
@@ -7,6 +7,8 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 SPEC = 'specs/001-sales/spec.md'
+PLAN = 'specs/001-sales/plan.md'
+TASKS = 'specs/001-sales/tasks.md'
 TRACE = 'specs/001-sales/traceability.md'
 MODULES = ['Доступ', 'Ввод', 'Проверка', 'Остатки', 'Спрос',
            'Заказы', 'Приоритет', 'Документы', 'Отчеты']
@@ -122,7 +124,7 @@ def operation_map(doc, spec, matrix, actions):
 
 def main():
     docs = {}
-    for name in ('README.md', 'constitution.md', SPEC, TRACE, 'logs/ai-log.md'):
+    for name in ('README.md', 'constitution.md', SPEC, TRACE, PLAN, TASKS, 'logs/ai-log.md'):
         path = ROOT / name
         doc = docs[name] = path.read_text(encoding='utf-8')
         check(doc.strip(), f'Пустой файл {name}')
@@ -146,20 +148,26 @@ def main():
         pairs.extend((ref.strip(), uid) for ref in refs.split(','))
     coverage([e for e, _ in pairs], 'E', 18)
     owners = dict(pairs)
-    matrix = rows(docs[TRACE], 'E', 18, 5)
+    matrix = rows(docs[TRACE], 'E', 18, 6)
+    tasks = re.findall(r'^- \[[ x]\] (T\d{2})\. (.+)$', docs[TASKS], re.M)
+    coverage([code for code, _ in tasks], 'T', 8)
+    links = [(e, t) for t, line in tasks[:6] for e in re.findall(r'\bE\d{2}\b', line)]
+    coverage([e for e, _ in links], 'E', 18)
+    task_by_requirement = dict(links)
+    check(set(req) <= set(re.findall(r'\bE\d{2}\b', docs[PLAN])), 'Неполный план')
     operations = [1, 2, 2, 3, 3, 4, 4, 5, 6, 7, 8, 9, 9, 9, 9, 6, 6, 7]
     for i, p in enumerate(operations, 1):
         e = f'E{i:02}'
         ac = f'AC{i:02}'
         check(req[e][2] == ac, f'{e}: ожидается {ac}')
-        expected = [f'P{p:02}', MODULES[p - 1], ac, owners[e]]
+        expected = [f'P{p:02}', MODULES[p - 1], ac, owners[e], task_by_requirement[e]]
         check(matrix[e] == expected, f'{e}: ожидается {expected}')
     operation_map(docs[TRACE], spec, matrix, actions)
-    print('G1: комплект, диаграммы, ссылки, 6 KPI, 5 шаблонов и 18 связей проверены.')
+    print('Этап 1: план, 8 задач, диаграммы, ссылки, 6 KPI, 5 шаблонов и 18 связей проверены.')
 
 
 if __name__ == '__main__':
     try:
         main()
     except (OSError, ValueError, ET.ParseError) as error:
-        sys.exit(f'Ошибка G1: {error}')
+        sys.exit(f'Ошибка этапа 1: {error}')
