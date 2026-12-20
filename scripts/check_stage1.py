@@ -79,7 +79,8 @@ def activity(name, svg, edges):
 def diagrams():
     base = ROOT / 'diagrams'
     stages = {'as-is': 'stage1', 'to-be': 'stage1',
-              'context': 'stage2', 'containers': 'stage2'}
+              'context': 'stage2', 'containers': 'stage2',
+              'er': 'stage2', 'functional': 'stage2', 'deployment': 'stage2'}
     files = {base / 'sources' / f'{name}.dot' for name in stages}
     files.update(base / stage / f'{name}.svg' for name, stage in stages.items())
     actual = {p for p in base.rglob('*') if p.is_file() and not p.name.startswith('.')}
@@ -124,7 +125,9 @@ def operation_map(doc, spec, matrix, actions):
 
 def main():
     docs = {}
-    for name in ('README.md', 'constitution.md', SPEC, TRACE, PLAN, TASKS, 'logs/ai-log.md'):
+    stage2 = ['docs/stage2/' + name + '.md' for name in
+              ('demo', 'architecture', 'integrations', 'harness', 'alternatives', 'threat-model')]
+    for name in ('README.md', 'constitution.md', SPEC, TRACE, PLAN, TASKS, 'logs/ai-log.md', *stage2):
         path = ROOT / name
         doc = docs[name] = path.read_text(encoding='utf-8')
         check(doc.strip(), f'Пустой файл {name}')

@@ -14,6 +14,16 @@ def test_mcp(db):
     path = db.execute("pragma database_list").fetchone()[2]
 
     async def scenario(tools):
+        manifest = json.loads((h.ROOT / "docs/stage2/mcp-manifest.json").read_text())
+        exposed = await tools.session.list_tools()
+        assert (
+            {t.name for t in exposed.tools}
+            == {t["name"] for t in manifest["tools"]}
+            == h.TOOLS
+        )
+        assert manifest["limits"]["calls"] == h.LIMIT
+        with pytest.raises(ValueError):
+            await tools.call("get_stock", code="P01", warehouse="Другой")
         assert (await tools.call("get_stock", code="P01", warehouse="А")).free == 60
         assert (await tools.call("get_product_details", code="P02")).name == "Чай"
         assert (await tools.call("search_products", query="коф")).products[
@@ -34,7 +44,11 @@ def test_mcp(db):
     ro.close()
 
 
-def test_offline(db):
+def test_offline(db, monkeypatch):
+    async def no_http(*args, **kwargs):
+        raise AssertionError("Сеть в деморежиме не требуется")
+
+    monkeypatch.setattr(httpx.AsyncClient, "post", no_http)
     draft, err = asyncio.run(h.recognize(db, D, h.DEMO + " и 25 упаковок сахара"))
     assert not err
     assert [r["qty"] for r in draft] == [100, 15, 25]

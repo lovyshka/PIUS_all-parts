@@ -126,7 +126,7 @@ def populate(db):
             "SELECT id,warehouse FROM jobs WHERE sale=?", (rid,)
         ).fetchall():
             progress(db, "Склад " + store, job, at + 120)
-            progress(db, "Склад " + store, job, at + 3600)
+            progress(db, "Склад " + store, job, at + 3600, ship=True)
 
 
 def initialize(path=DB, reset=False):

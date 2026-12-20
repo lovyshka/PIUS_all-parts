@@ -49,8 +49,13 @@ def test_single(db):
         o.progress(db, D, job)
     with pytest.raises(PermissionError):
         o.progress(db, "Склад Б", job)
-    for _ in range(3):
+    with pytest.raises(ValueError):
+        o.progress(db, "Склад А", job, ship=True)
+    for _ in range(2):
         o.progress(db, "Склад А", job)
+    assert not get(db, "select shipped from jobs where id=?", job)
+    for _ in range(2):
+        o.progress(db, "Склад А", job, ship=True)
     assert get(db, "select sum(qty) from sales where sale=?", n) == 60
     assert (
         get(db, "select free from available where product='P01' and warehouse='А'") == 0
@@ -190,7 +195,7 @@ def test_reports(db):
         "SELECT id,warehouse FROM jobs WHERE sale=?", (n,)
     ).fetchall():
         o.progress(db, "Склад " + wh, job)
-        o.progress(db, "Склад " + wh, job)
+        o.progress(db, "Склад " + wh, job, ship=True)
     assert reports.k06(db) == (before[0] + 1, before[1] + 2)
     for dimension in reports.DIMENSIONS:
         assert (
@@ -221,3 +226,24 @@ def test_forty_products_and_missing_data(db):
     with pytest.raises(ConnectionError):
         o.confirm(db, D, n, 1)
     assert not get(db, "SELECT COUNT(*) FROM refusals WHERE request=?", n)
+
+
+def test_reset_and_repeat(tmp_path):
+    from scripts.init_db import initialize
+
+    path = tmp_path / "demo.sqlite3"
+    initialize(path)
+    conn = connect(path)
+    n = draft(conn)
+    o.confirm(conn, D, n, 1)
+    conn.close()
+    initialize(path)
+    conn = connect(path)
+    assert get(conn, "select count(*) from orders") == 37
+    conn.close()
+    initialize(path, reset=True)
+    conn = connect(path)
+    assert get(conn, "select count(*) from orders") == 36
+    assert get(conn, "select sum(free) from available where product='P01'") == 140
+    assert get(conn, "select sum(free) from available where product='P02'") == 10
+    conn.close()

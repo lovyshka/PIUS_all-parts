@@ -173,7 +173,7 @@ def warehouse(db, user, role):
                         key=f"job{j['id']}-{j['accepted']}",
                         type="primary",
                     ):
-                        progress(db, user, j["id"])
+                        progress(db, user, j["id"], ship=bool(j["accepted"]))
                         st.session_state.flash = (
                             "Отгрузка учтена"
                             if j["accepted"]

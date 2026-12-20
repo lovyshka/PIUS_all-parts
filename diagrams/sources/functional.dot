@@ -1,0 +1,31 @@
+digraph architecture {
+  graph [layout=neato, bgcolor=white, pad=.04, splines=true, outputorder=nodesfirst];
+  node [fixedsize=true, margin=0, fontcolor="#172B3B", penwidth=1.35];
+  edge [arrowsize=.82, color="#314354", penwidth=1.55];
+  head [label="ОптТрейд  ·  Функции системы", pos="390,845!", width=10.83333, height=0.83333, shape=box, style="filled", color="#B2BDC6", fillcolor="#EDF0F3", fontname="Arial Bold", fontsize=22];
+  owner0 [label="Диспетчер", pos="125,735!", width=3.11111, height=0.94444, shape=box, style="rounded,filled", color="#314354", fillcolor="white", fontname="Arial", fontsize=18];
+  fn00 [label="Разбор текста\nи ручной ввод", pos="125,587!", width=3.08333, height=1.27778, shape=box, style="rounded,filled", color="#314354", fillcolor="#DDEFFD", fontname="Arial", fontsize=18];
+  fn01 [label="Проверка строк\nи распределение", pos="125,437!", width=3.08333, height=1.27778, shape=box, style="rounded,filled", color="#314354", fillcolor="#DDEFFD", fontname="Arial", fontsize=18];
+  fn02 [label="Подтверждение\nзаказа и отказов", pos="125,287!", width=3.08333, height=1.27778, shape=box, style="rounded,filled", color="#314354", fillcolor="#DDEFFD", fontname="Arial", fontsize=18];
+  owner0 -> fn00 [pos="e,125,633 125,701 125,701 125,642 125,642"];
+  fn00 -> fn01 [pos="e,125,483 125,541 125,541 125,492 125,492"];
+  fn01 -> fn02 [pos="e,125,333 125,391 125,391 125,342 125,342"];
+  owner1 [label="Склад", pos="390,735!", width=3.11111, height=0.94444, shape=box, style="rounded,filled", color="#314354", fillcolor="white", fontname="Arial", fontsize=18];
+  fn10 [label="Задания и резервы", pos="390,587!", width=3.08333, height=1.27778, shape=box, style="rounded,filled", color="#314354", fillcolor="#DDEFFD", fontname="Arial", fontsize=18];
+  fn11 [label="Прием комплекта\nдокументов", pos="390,437!", width=3.08333, height=1.27778, shape=box, style="rounded,filled", color="#314354", fillcolor="#DDEFFD", fontname="Arial", fontsize=18];
+  fn12 [label="Отгрузка товара\nи погашение резерва", pos="390,287!", width=3.08333, height=1.27778, shape=box, style="rounded,filled", color="#314354", fillcolor="#DDEFFD", fontname="Arial", fontsize=18];
+  owner1 -> fn10 [pos="e,390,633 390,701 390,701 390,642 390,642"];
+  fn10 -> fn11 [pos="e,390,483 390,541 390,541 390,492 390,492"];
+  fn11 -> fn12 [pos="e,390,333 390,391 390,391 390,342 390,342"];
+  owner2 [label="Руководитель", pos="655,735!", width=3.11111, height=0.94444, shape=box, style="rounded,filled", color="#314354", fillcolor="white", fontname="Arial", fontsize=18];
+  fn20 [label="Настройки\nприоритетов", pos="655,587!", width=3.08333, height=1.27778, shape=box, style="rounded,filled", color="#314354", fillcolor="#DDEFFD", fontname="Arial", fontsize=18];
+  fn21 [label="Просмотр продаж\nи рейтингов", pos="655,437!", width=3.08333, height=1.27778, shape=box, style="rounded,filled", color="#314354", fillcolor="#DDEFFD", fontname="Arial", fontsize=18];
+  fn22 [label="Анализ отказов\nи спроса", pos="655,287!", width=3.08333, height=1.27778, shape=box, style="rounded,filled", color="#314354", fillcolor="#DDEFFD", fontname="Arial", fontsize=18];
+  owner2 -> fn20 [pos="e,655,633 655,701 655,701 655,642 655,642"];
+  fn20 -> fn21 [pos="e,655,483 655,541 655,541 655,492 655,492"];
+  fn21 -> fn22 [pos="e,655,333 655,391 655,391 655,342 655,342"];
+  shared [label="Общие функции ИУС\nПроверка полномочий, приоритет заказа, документы и журнал", pos="390,105!", width=10.05556, height=1.25000, shape=box, style="rounded,filled", color="#314354", fillcolor="#DFF2E6", fontname="Arial", fontsize=18];
+  fn02 -> shared [pos="e,125,150 125,241 125,241 125,159 125,159"];
+  fn12 -> shared [pos="e,390,150 390,241 390,241 390,159 390,159"];
+  fn22 -> shared [pos="e,655,150 655,241 655,241 655,159 655,159"];
+}

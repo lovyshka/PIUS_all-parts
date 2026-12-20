@@ -1,22 +1,20 @@
-digraph process {
-  graph [layout=neato, bgcolor=white, pad=.08, splines=true, outputorder=nodesfirst];
-  node [fixedsize=true, margin=0, fontname="Arial", fontsize=16, color="#263647", penwidth=1.35];
-  edge [arrowsize=.78, color="#243242", penwidth=1.55];
-  operator [label="Диспетчер\nПрием и подтверждение,\nповышение с причиной", pos="132,637!", width=3.50000, height=1.33333, shape=box, style="rounded,filled", color="#263647", fillcolor="#F5F7F9", fontname="Arial", fontsize=16];
-  manager [label="Руководитель\nНастройка приоритета,\nотчеты и рекомендации", pos="132,376!", width=3.50000, height=1.33333, shape=box, style="rounded,filled", color="#263647", fillcolor="#F5F7F9", fontname="Arial", fontsize=16];
-  owner [label="Ответственный\nза сертификаты", pos="132,115!", width=3.50000, height=1.33333, shape=box, style="rounded,filled", color="#263647", fillcolor="#F5F7F9", fontname="Arial", fontsize=16];
-  core [label="ИУС оптовых продаж\n\nРаспределение по складам\nРезервы и единый заказ\nПриоритет и документы", pos="436,376!", width=3.58333, height=2.11111, shape=box, style="rounded,filled", color="#263647", fillcolor="#DBE5EE", fontname="Arial", fontsize=16];
-  operator -> core [pos="e,436,452.0 258.0,637 258.0,637 436,637 436,637 436,637 436.0,461.0 436.0,461.0"];
-  manager -> core [pos="e,307.0,376 258.0,376 258.0,376 298.0,376.0 298.0,376.0"];
-  core -> owner [pos="e,258.0,115 436,300.0 436,300.0 436,115 436,115 436,115 267.0,115.0 267.0,115.0"];
-  note11 [label="Заявка", pos="478,550!", width=0.75000, height=0.27778, shape=plaintext, style="solid", color="#263647", fillcolor="white", fontname="Arial Bold", fontsize=14];
-  note12 [label="Блокировка пакета", pos="350,202!", width=2.12500, height=0.27778, shape=plaintext, style="solid", color="#263647", fillcolor="white", fontname="Arial Bold", fontsize=14];
-  model [label="Модель ИИ\nОбезличенный текст\nи черновик", pos="842,646!", width=3.50000, height=1.33333, shape=box, style="rounded,filled", color="#263647", fillcolor="#DCECE9", fontname="Arial", fontsize=16];
-  warehouse [label="Складской учет\nОстатки, резервы, задания,\nдокументы и отгрузки", pos="842,466!", width=3.58333, height=1.52778, shape=box, style="rounded,filled", color="#263647", fillcolor="#DCECE9", fontname="Arial", fontsize=16];
-  registry [label="Реестр качества\nСертификаты партий", pos="842,286!", width=3.50000, height=1.33333, shape=box, style="rounded,filled", color="#263647", fillcolor="#DCECE9", fontname="Arial", fontsize=16];
-  out [label="Клиент\nИтог по всем позициям", pos="842,106!", width=3.50000, height=1.33333, shape=box, style="rounded,filled", color="#263647", fillcolor="#DCECE9", fontname="Arial", fontsize=16];
-  core -> model [pos="e,716.0,646 565.5,436 565.5,436 623,436 623,436 623,436 623,646 623,646 623,646 707.0,646.0 707.0,646.0"];
-  core -> warehouse [pos="e,713.0,466 565.5,396 565.5,396 666,396 666,396 666,396 666,466 666,466 666,466 704.0,466.0 704.0,466.0"];
-  core -> registry [pos="e,716.0,286 565.5,356 565.5,356 666,356 666,356 666,356 666,286 666,286 666,286 707.0,286.0 707.0,286.0"];
-  core -> out [pos="e,716.0,106 565.5,316 565.5,316 623,316 623,316 623,316 623,106 623,106 623,106 707.0,106.0 707.0,106.0"];
+digraph architecture {
+  graph [layout=neato, bgcolor=white, pad=.04, splines=true, outputorder=nodesfirst];
+  node [fixedsize=true, margin=0, fontcolor="#172B3B", penwidth=1.35];
+  edge [arrowsize=.82, color="#314354", penwidth=1.55];
+  head [label="ОптТрейд  ·  Контекст системы", pos="390,680!", width=10.83333, height=0.83333, shape=box, style="filled", color="#B2BDC6", fillcolor="#EDF0F3", fontname="Arial Bold", fontsize=22];
+  dispatcher [label="Диспетчер\nВвод и подтверждение\nзаявки", pos="125,561!", width=3.08333, height=1.27778, shape=box, style="rounded,filled", color="#314354", fillcolor="white", fontname="Arial", fontsize=18];
+  boss [label="Руководитель\nПравила очереди\nи аналитика", pos="390,561!", width=3.08333, height=1.27778, shape=box, style="rounded,filled", color="#314354", fillcolor="white", fontname="Arial", fontsize=18];
+  store [label="Сотрудник склада\nПрием документов\nи отгрузка", pos="655,561!", width=3.08333, height=1.27778, shape=box, style="rounded,filled", color="#314354", fillcolor="white", fontname="Arial", fontsize=18];
+  app [label="ИУС «ОптТрейд»\nСводка и резервирование\nЗаказ, задания и документы", pos="390,360!", width=4.58333, height=1.69444, shape=box, style="rounded,filled", color="#314354", fillcolor="#DDEFFD", fontname="Arial", fontsize=18];
+  dispatcher -> app [pos="e,225,360 125,515 125,515 125,360 125,360 125,360 216,360 216,360"];
+  boss -> app [pos="e,390,421 390,515 390,515 390,430 390,430"];
+  store -> app [pos="e,555,360 655,515 655,515 655,360 655,360 655,360 564,360 564,360"];
+  llm [label="Внешняя модель\nНеобязательный\nразбор текста", pos="125,144!", width=3.08333, height=1.27778, shape=box, style="rounded,filled", color="#314354", fillcolor="white", fontname="Arial", fontsize=18];
+  local [label="Учебный склад\nОстатки и реестр\nсертификатов", pos="390,144!", width=3.08333, height=1.27778, shape=box, style="rounded,filled", color="#314354", fillcolor="#DFF2E6", fontname="Arial", fontsize=18];
+  client [label="Клиент\nИтог по заявке\nв журнале сообщений", pos="655,144!", width=3.08333, height=1.27778, shape=box, style="rounded,filled", color="#314354", fillcolor="#DFF2E6", fontname="Arial", fontsize=18];
+  app -> llm [pos="e,125,190 285,299 285,299 285,251 285,251 285,251 125,251 125,251 125,251 125,199 125,199"];
+  app -> local [pos="e,390,190 390,299 390,299 390,199 390,199"];
+  app -> client [pos="e,655,190 495,299 495,299 495,251 495,251 495,251 655,251 655,251 655,251 655,199 655,199"];
+  note [label="Склад и отправка сообщений моделируются локально.", pos="390,48!", width=6.12500, height=0.41667, shape=plaintext, style="solid", color="#314354", fillcolor="white", fontname="Arial", fontsize=16];
 }

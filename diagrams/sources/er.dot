@@ -1,0 +1,36 @@
+digraph architecture {
+  graph [layout=neato, bgcolor=white, pad=.04, splines=true, outputorder=nodesfirst];
+  node [fixedsize=true, margin=0, fontcolor="#172B3B", penwidth=1.35];
+  edge [arrowsize=.82, color="#314354", penwidth=1.55];
+  head [label="ОптТрейд  ·  Данные и связи", pos="390,942!", width=10.83333, height=0.83333, shape=box, style="filled", color="#B2BDC6", fillcolor="#EDF0F3", fontname="Arial Bold", fontsize=22];
+  clients [label="Клиенты\nРегион", pos="125,825!", width=3.08333, height=1.27778, shape=box, style="rounded,filled", color="#314354", fillcolor="white", fontname="Arial", fontsize=18];
+  req [label="Заявки\nВерсия, срок, план", pos="390,825!", width=3.08333, height=1.27778, shape=box, style="rounded,filled", color="#314354", fillcolor="#DDEFFD", fontname="Arial", fontsize=18];
+  users [label="Пользователи\nРоль, склад", pos="655,825!", width=3.08333, height=1.27778, shape=box, style="rounded,filled", color="#314354", fillcolor="white", fontname="Arial", fontsize=18];
+  clients -> req [pos="e,279,825 236,825 236,825 270,825 270,825"];
+  users -> req [pos="e,501,825 544,825 544,825 510,825 510,825"];
+  item [label="Позиции заявки\nТовар, цена, объем", pos="125,646!", width=3.08333, height=1.27778, shape=box, style="rounded,filled", color="#314354", fillcolor="white", fontname="Arial", fontsize=18];
+  order [label="Заказ\nСумма, приоритет", pos="390,646!", width=3.08333, height=1.27778, shape=box, style="rounded,filled", color="#314354", fillcolor="#DDEFFD", fontname="Arial", fontsize=18];
+  events [label="Журнал действий\nАвтор, время", pos="655,646!", width=3.08333, height=1.27778, shape=box, style="rounded,filled", color="#314354", fillcolor="white", fontname="Arial", fontsize=18];
+  req -> item [pos="e,125,692 321,779 321,779 321,737 321,737 321,737 125,737 125,737 125,737 125,701 125,701"];
+  req -> order [pos="e,390,692 390,779 390,779 390,701 390,701"];
+  users -> events [pos="e,655,692 655,779 655,779 655,701 655,701"];
+  lost [label="Отказы\nВесь объем строки", pos="125,464!", width=3.08333, height=1.27778, shape=box, style="rounded,filled", color="#314354", fillcolor="#FBE3E2", fontname="Arial", fontsize=18];
+  job [label="Задания\nСклад, отгрузка", pos="390,464!", width=3.08333, height=1.27778, shape=box, style="rounded,filled", color="#314354", fillcolor="#DDEFFD", fontname="Arial", fontsize=18];
+  docs [label="Документы\nВид, содержимое", pos="655,464!", width=3.08333, height=1.27778, shape=box, style="rounded,filled", color="#314354", fillcolor="white", fontname="Arial", fontsize=18];
+  order -> job [pos="e,390,510 390,600 390,600 390,519 390,519"];
+  item -> lost [pos="e,125,510 125,600 125,600 125,519 125,519"];
+  job -> docs [pos="e,544,464 501,464 501,464 535,464 535,464"];
+  stock [label="Остатки по партиям\nТовар, склад, объем", pos="125,274!", width=2.80556, height=1.27778, shape=box, style="rounded,filled", color="#314354", fillcolor="white", fontname="Arial", fontsize=18];
+  hold [label="Резервы\nПартия, количество", pos="390,274!", width=3.08333, height=1.27778, shape=box, style="rounded,filled", color="#314354", fillcolor="#DDEFFD", fontname="Arial", fontsize=18];
+  wh [label="Склады\nВремя доставки", pos="655,274!", width=3.08333, height=1.27778, shape=box, style="rounded,filled", color="#314354", fillcolor="white", fontname="Arial", fontsize=18];
+  job -> hold [pos="e,390,320 390,418 390,418 390,329 390,329"];
+  stock -> hold [pos="e,279,274 226,274 226,274 270,274 270,274"];
+  wh -> job [pos="e,469,418 655,320 655,320 655,370 655,370 655,370 469,370 469,370 469,370 469,409 469,409"];
+  prod [label="Товары\nГруппа, единица", pos="125,102!", width=3.08333, height=1.27778, shape=box, style="rounded,filled", color="#314354", fillcolor="white", fontname="Arial", fontsize=18];
+  cert [label="Сертификаты\nСрок действия", pos="390,102!", width=3.08333, height=1.27778, shape=box, style="rounded,filled", color="#314354", fillcolor="white", fontname="Arial", fontsize=18];
+  prod -> stock [pos="e,125,228 125,148 125,148 125,219 125,219"];
+  cert -> stock [pos="e,188,228 390,148 390,148 390,176 390,176 390,176 188,176 188,176 188,176 188,219 188,219"];
+  wh -> stock [pos="e,24,274 655,228 655,228 655,26 655,26 655,26 3,26 3,26 3,26 3,274 3,274 3,274 15,274 15,274"];
+  legend [label="Стрелка от родителя", pos="621,126!", width=2.37500, height=0.41667, shape=plaintext, style="solid", color="#314354", fillcolor="white", fontname="Arial", fontsize=16];
+  legend2 [label="к связанным записям", pos="621,100!", width=2.37500, height=0.41667, shape=plaintext, style="solid", color="#314354", fillcolor="white", fontname="Arial", fontsize=16];
+}

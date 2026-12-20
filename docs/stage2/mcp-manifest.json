@@ -1,0 +1,12 @@
+{
+  "name": "OptTrade",
+  "transport": "stdio",
+  "command": ["python", "-m", "app.integrations.mcp_server", "data/demo.sqlite3"],
+  "access": "read-only",
+  "limits": {"calls": 42, "call_seconds": 3, "session_seconds": 18, "llm_seconds": 5},
+  "tools": [
+    {"name": "search_products", "input": {"query": "строка, 1-64 символа"}, "output": {"products": "до 40 записей code, name, unit"}},
+    {"name": "get_product_details", "input": {"code": "P и две цифры"}, "output": {"code": "код", "name": "название", "category": "группа", "unit": "кор. или уп."}},
+    {"name": "get_stock", "input": {"code": "P и две цифры", "warehouse": ["А", "Б", "В"]}, "output": {"code": "код", "warehouse": "склад", "free": "целое число от 0"}}
+  ]
+}

@@ -215,7 +215,7 @@ def raise_level(db, user, sale, level, reason):
         )
 
 
-def progress(db, user, job, at=None):
+def progress(db, user, job, at=None, *, ship=False):
     actor = require(db, user, "store")
     at = at or now()
     with db:
@@ -225,9 +225,11 @@ def progress(db, user, job, at=None):
         ).fetchone()
         if not row:
             raise PermissionError("Задание другого склада")
-        if row["shipped"]:
+        if row["shipped"] or (row["accepted"] and not ship):
             return
-        if not row["accepted"]:
+        if ship and not row["accepted"]:
+            raise ValueError("Сначала примите документы")
+        if not ship:
             if (
                 db.execute(
                     "SELECT COUNT(*) FROM documents WHERE job=?", (job,)
