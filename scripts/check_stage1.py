@@ -1,6 +1,5 @@
 """Проверка комплекта G1. Запуск из любого каталога на Python 3."""
 import re
-import struct
 import sys
 import xml.etree.ElementTree as ET
 from collections import Counter
@@ -44,9 +43,10 @@ def diagrams():
                   'fulfillment': [7, 8], 'management': [9],
                   'context': [], 'containers': []}
     for name, ids in operations.items():
-        base = ROOT / 'diagrams' / name
-        dot = base.with_suffix('.dot').read_text(encoding='utf-8')
-        svg = ET.parse(base.with_suffix('.svg')).getroot()
+        base = ROOT / 'diagrams'
+        stage = 'stage2' if name in ('context', 'containers') else 'stage1'
+        dot = (base / 'sources' / f'{name}.dot').read_text(encoding='utf-8')
+        svg = ET.parse(base / stage / f'{name}.svg').getroot()
         check('digraph' in dot and svg.tag.endswith('}svg'), name)
         expected = Counter(f'P{i:02}' for i in ids)
         for source in (dot, ' '.join(svg.itertext())):
@@ -64,14 +64,6 @@ def diagrams():
                          for line in label.split(r'\n') if line.strip())
         texts = Counter(" ".join((item.text or '').split()) for item in svg.findall('.//{*}text'))
         check(labels == texts, f'{name}: подписи DOT и SVG различаются')
-        with base.with_suffix('.png').open('rb') as image:
-            header = image.read(24)
-            check(header.startswith(b'\x89PNG\r\n\x1a\n\x00\x00\x00\rIHDR')
-                  and len(header) == 24, f'{name}: неверный заголовок PNG')
-            width, height = struct.unpack('>II', header[16:])
-            _, _, w, h = map(float, svg.attrib['viewBox'].split())
-            check(width >= 2600 and abs(height - width * h / w) < 5,
-                  f'{name}: проверьте размер и пропорции PNG')
 
 
 def main():

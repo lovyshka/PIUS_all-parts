@@ -17,16 +17,16 @@
 
 ## Диаграммы
 
-Для отчета доступны PNG шириной 2600 пикселей. Схемы TO-BE читаются последовательно от приема к исполнению. Настройки, аналитика и ручное повышение запускаются отдельно.
+В `stage1/` собраны диаграммы деятельности, в `stage2/` - схемы C4, в `sources/` - все исходники DOT. Схемы TO-BE читаются последовательно от приема к исполнению. Настройки, аналитика и ручное повышение запускаются отдельно.
 
-| Схема | Исходник | Вектор | Для Word |
-| --- | --- | --- | --- |
-| AS-IS. Исходный процесс | [DOT](diagrams/as-is.dot) | [SVG](diagrams/as-is.svg) | [PNG](diagrams/as-is.png) |
-| TO-BE. Прием, распределение и резервирование | [DOT](diagrams/to-be.dot) | [SVG](diagrams/to-be.svg) | [PNG](diagrams/to-be.png) |
-| TO-BE. Очередь, документы и доставка | [DOT](diagrams/fulfillment.dot) | [SVG](diagrams/fulfillment.svg) | [PNG](diagrams/fulfillment.png) |
-| TO-BE. Настройки, отчеты и повышение приоритета | [DOT](diagrams/management.dot) | [SVG](diagrams/management.svg) | [PNG](diagrams/management.png) |
-| C4. Контекст системы | [DOT](diagrams/context.dot) | [SVG](diagrams/context.svg) | [PNG](diagrams/context.png) |
-| C4. Контейнеры | [DOT](diagrams/containers.dot) | [SVG](diagrams/containers.svg) | [PNG](diagrams/containers.png) |
+| Схема | Исходник | Вектор |
+| --- | --- | --- |
+| AS-IS. Исходный процесс | [DOT](diagrams/sources/as-is.dot) | [SVG](diagrams/stage1/as-is.svg) |
+| TO-BE. Прием, распределение и резервирование | [DOT](diagrams/sources/to-be.dot) | [SVG](diagrams/stage1/to-be.svg) |
+| TO-BE. Очередь, документы и доставка | [DOT](diagrams/sources/fulfillment.dot) | [SVG](diagrams/stage1/fulfillment.svg) |
+| TO-BE. Настройки, отчеты и повышение приоритета | [DOT](diagrams/sources/management.dot) | [SVG](diagrams/stage1/management.svg) |
+| C4. Контекст системы | [DOT](diagrams/sources/context.dot) | [SVG](diagrams/stage2/context.svg) |
+| C4. Контейнеры | [DOT](diagrams/sources/containers.dot) | [SVG](diagrams/stage2/containers.svg) |
 
 ## Проверка и сборка
 
@@ -36,16 +36,14 @@
 python3 scripts/check_stage1.py
 ```
 
-Все исходники имеют фиксированные координаты. Для пересборки копий без изменения оригиналов нужны Graphviz и rsvg-convert. Для воспроизведения надписей используйте Arial и Liberation Sans либо совместимые шрифты.
+Все исходники имеют фиксированные координаты. Для пересборки копий без изменения оригиналов нужен Graphviz. Для воспроизведения надписей используйте Arial и Liberation Sans либо совместимые шрифты.
 
 ```sh
 out=$(mktemp -d)
-rsvg-convert -w 2600 -b white diagrams/as-is.svg -o "$out/as-is.png"
-for name in to-be fulfillment management context containers; do
-  neato -n2 -Tsvg "diagrams/$name.dot" -o "$out/$name.svg" || exit 1
-  rsvg-convert -w 2600 -b white "$out/$name.svg" -o "$out/$name.png" || exit 1
+for name in as-is to-be fulfillment management context containers; do
+  neato -n2 -Tsvg "diagrams/sources/$name.dot" -o "$out/$name.svg" || exit 1
 done
 echo "$out"
 ```
 
-AS-IS экспортируется из сохраненного SVG. Пересобрать вектор отдельно можно командой `neato -n2 -Tsvg diagrams/as-is.dot -o "$out/as-is.svg"`. Исходный SVG создан Graphviz 2.42.4, поэтому в других версиях возможны отличия метрик текста и границ рисунка.
+Исходный SVG для AS-IS создан Graphviz 2.42.4, поэтому в других версиях возможны отличия метрик текста и границ рисунка.
