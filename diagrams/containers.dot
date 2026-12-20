@@ -1,14 +1,22 @@
-digraph G {
-graph [bgcolor="white",nodesep=.26,ranksep=.29, pad=.08, splines=polyline]
-node [fontname="Liberation Sans",fontsize=15,shape=box,style="rounded,filled",fillcolor="#F4F5F6",margin=".15,.09"]
-edge [fontname="Liberation Sans",fontsize=13,arrowsize=.7]
-a[label="Браузер сотрудника"]
-subgraph cluster_0 {label="ИУС оптовых продаж";fontname="Liberation Sans";style=dashed
-b[label="Приложение Python / Streamlit\nЗаявки, документы, уведомления и отчеты"]
-c[label="SQLite\nЗаявки и журнал",shape=cylinder,style=solid]
-b->c[label=" Чтение и запись"]}
-d[label="Складской учет\n[Внешняя система]"]
-e[label="Модель ИИ\n[Внешний сервис]"]
-f[label="Доставка сообщений\n[Внешний сервис]"]
-a->b[label=" HTTPS"]; b->d[label=" Через адаптер"]; b->e[label=" Текст без реквизитов"]; b->f[label=" Итог заявки"]
+digraph process {
+  graph [layout=neato, bgcolor=white, pad=.08, splines=true, outputorder=nodesfirst];
+  node [fixedsize=true, margin=0, fontname="Arial", fontsize=16, color="#263647", penwidth=1.35];
+  edge [arrowsize=.78, color="#243242", penwidth=1.55];
+  boundary [label="", pos="436,376!", width=4.40278, height=10.16667, shape=box, style="filled", color="#A7B2BE", fillcolor="white", fontname="Arial", fontsize=16];
+  title [label="ИУС оптовых продаж", pos="436,720!", width=4.40278, height=0.61111, shape=box, style="filled", color="#A7B2BE", fillcolor="#DEE5EB", fontname="Arial Bold", fontsize=16];
+  web [label="Браузер сотрудника\nВвод, настройки и отчеты", pos="132,607!", width=3.50000, height=1.33333, shape=box, style="rounded,filled", color="#263647", fillcolor="#F5F7F9", fontname="Arial", fontsize=16];
+  core [label="Приложение\nPython / Streamlit\n\nРаспределение и резервы\nЗаказ и задания складам\nОчередь и документы\nУведомления и отчеты", pos="436,376!", width=3.72222, height=2.55556, shape=box, style="rounded,filled", color="#263647", fillcolor="#DBE5EE", fontname="Arial", fontsize=16];
+  db [label="SQLite\nЗаявки, версии, правила,\nрешения и журнал", pos="436,119!", width=3.27778, height=1.52778, shape=cylinder, style="filled", color="#263647", fillcolor="#F5F7F9", fontname="Arial", fontsize=16];
+  web -> core [pos="e,436,468.0 258.0,607 258.0,607 436,607 436,607 436,607 436.0,477.0 436.0,477.0"];
+  note10 [label="HTTPS", pos="478,551!", width=0.62500, height=0.27778, shape=plaintext, style="solid", color="#263647", fillcolor="white", fontname="Arial Bold", fontsize=14];
+  core -> db [pos="e,436,174.0 436,284.0 436,284.0 436.0,183.0 436.0,183.0"];
+  note12 [label="Чтение и запись", pos="508,234!", width=1.87500, height=0.27778, shape=plaintext, style="solid", color="#263647", fillcolor="white", fontname="Arial Bold", fontsize=14];
+  model [label="Модель ИИ\nОбезличенный текст\nи черновик", pos="842,646!", width=3.50000, height=1.33333, shape=box, style="rounded,filled", color="#263647", fillcolor="#DCECE9", fontname="Arial", fontsize=16];
+  warehouse [label="Складской учет\nОстатки, резервы, задания,\nдокументы и отгрузки", pos="842,466!", width=3.58333, height=1.52778, shape=box, style="rounded,filled", color="#263647", fillcolor="#DCECE9", fontname="Arial", fontsize=16];
+  registry [label="Реестр качества\nСертификаты партий", pos="842,286!", width=3.50000, height=1.33333, shape=box, style="rounded,filled", color="#263647", fillcolor="#DCECE9", fontname="Arial", fontsize=16];
+  out [label="Сервис сообщений\nИтог клиенту и извещение\nответственному", pos="842,106!", width=3.50000, height=1.33333, shape=box, style="rounded,filled", color="#263647", fillcolor="#DCECE9", fontname="Arial", fontsize=16];
+  core -> model [pos="e,716.0,646 570.5,436 570.5,436 623,436 623,436 623,436 623,646 623,646 623,646 707.0,646.0 707.0,646.0"];
+  core -> warehouse [pos="e,713.0,466 570.5,396 570.5,396 666,396 666,396 666,396 666,466 666,466 666,466 704.0,466.0 704.0,466.0"];
+  core -> registry [pos="e,716.0,286 570.5,356 570.5,356 666,356 666,356 666,356 666,286 666,286 666,286 707.0,286.0 707.0,286.0"];
+  core -> out [pos="e,716.0,106 570.5,316 570.5,316 623,316 623,316 623,316 623,106 623,106 623,106 707.0,106.0 707.0,106.0"];
 }
