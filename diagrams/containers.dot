@@ -4,10 +4,11 @@ node [fontname="Liberation Sans",fontsize=15,shape=box,style="rounded,filled",fi
 edge [fontname="Liberation Sans",fontsize=13,arrowsize=.7]
 a[label="Браузер сотрудника"]
 subgraph cluster_0 {label="ИУС оптовых продаж";fontname="Liberation Sans";style=dashed
-b[label="Приложение Python / Streamlit\nФормы, проверки, решения и отчёты"]
+b[label="Приложение Python / Streamlit\nЗаявки, документы, уведомления и отчеты"]
 c[label="SQLite\nЗаявки и журнал",shape=cylinder,style=solid]
 b->c[label=" Чтение и запись"]}
-d[label="Складской учёт\n[Внешняя система]"]
+d[label="Складской учет\n[Внешняя система]"]
 e[label="Модель ИИ\n[Внешний сервис]"]
-a->b[label=" HTTPS"]; b->d[label=" Адаптер склада"]; b->e[label=" Текст без реквизитов"]
+f[label="Доставка сообщений\n[Внешний сервис]"]
+a->b[label=" HTTPS"]; b->d[label=" Через адаптер"]; b->e[label=" Текст без реквизитов"]; b->f[label=" Итог заявки"]
 }

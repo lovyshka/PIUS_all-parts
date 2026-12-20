@@ -9,7 +9,7 @@ ROOT = Path(__file__).resolve().parents[1]
 SPEC = 'specs/001-sales/spec.md'
 TRACE = 'specs/001-sales/traceability.md'
 MODULES = ['Доступ', 'Ввод', 'Проверка', 'Остатки', 'Спрос',
-           'Заказы', 'Заказы', 'Документы', 'Отчёты']
+           'Заказы', 'Заказы', 'Документы', 'Отчеты']
 TEMPLATES = {'Общее', 'Опция', 'Ошибка', 'Событие', 'Состояние'}
 
 
@@ -67,7 +67,7 @@ def main():
     rows(docs['constitution.md'], 'C', 6, 2)
     spec = docs[SPEC]
     rows(spec, 'N', 5, 4)
-    rows(spec, 'K', 4, 4)
+    rows(spec, 'K', 5, 4)
     req = rows(spec, 'E', 15, 5)
     coverage([r[2] for r in req.values()], 'AC', 15)
     check({r[0] for r in req.values()} == TEMPLATES, 'Нужны пять шаблонов EARS')
@@ -86,7 +86,7 @@ def main():
         check(req[e][2] == ac, f'{e}: ожидается {ac}')
         expected = [f'P{p:02}', MODULES[p - 1], ac, owners[e]]
         check(matrix[e] == expected, f'{e}: ожидается {expected}')
-    print('G1: комплект, диаграммы, ссылки, 5 шаблонов и 15 связей проверены.')
+    print('G1: комплект, диаграммы, ссылки, 5 KPI, 5 шаблонов и 15 связей проверены.')
 
 
 if __name__ == '__main__':
