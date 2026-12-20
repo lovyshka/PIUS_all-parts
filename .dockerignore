@@ -1,0 +1,12 @@
+*
+!docker
+docker/*
+!docker/mcp.Dockerfile
+!app
+app/*
+!app/integrations
+app/integrations/*
+!app/integrations/mcp_server.py
+!app/repositories
+app/repositories/*
+!app/repositories/db.py

@@ -1,7 +1,11 @@
 {
   "name": "OptTrade",
   "transport": "stdio",
-  "command": ["python", "-m", "app.integrations.mcp_server", "data/demo.sqlite3"],
+  "command": ["python", "-m", "app.integrations.mcp_server", "<snapshot.sqlite3>"],
+  "modes": {"stdio": "default", "docker": "opttrade-mcp:local"},
+  "fallback": "manual",
+  "snapshot": {"products": ["code","name","unit","category"], "available": ["product","warehouse","free"]},
+  "docker": {"network": "none", "root_read_only": true, "uid": 65532, "capabilities": [], "no_new_privileges": true, "memory_mib": 256, "cpu": 1, "pids": 32},
   "access": "read-only",
   "limits": {"calls": 42, "call_seconds": 3, "session_seconds": 18, "llm_seconds": 5},
   "tools": [

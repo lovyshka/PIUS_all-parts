@@ -11,3 +11,17 @@ def db(tmp_path):
     conn = connect(path)
     yield conn
     conn.close()
+
+
+@pytest.fixture(autouse=True)
+def offline(monkeypatch):
+    import httpx
+
+    for k in ("MODEL", "BASE_URL", "API_KEY", "ALLOWED_HOST"):
+        monkeypatch.delenv("LLM_" + k, raising=False)
+    monkeypatch.delenv("MCP_MODE", raising=False)
+
+    async def blocked(*a, **kw):
+        pytest.fail("HTTP в pytest запрещен")
+
+    monkeypatch.setattr(httpx.AsyncClient, "send", blocked)

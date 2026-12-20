@@ -208,6 +208,7 @@ def test_reports(db):
 @pytest.mark.parametrize("user", [D, "Оптовый отдел"])
 def test_stock_read_only(db, user):
     import sqlite3
+
     from app.repositories.db import restrict_inventory
 
     restrict_inventory(db, user)

@@ -5,6 +5,8 @@ import pandas as pd
 import streamlit as st
 
 from app.agents.harness import DEMO, recognize
+from app.agents.model import ConfigurationError, endpoint
+from app.integrations.sandbox import mode
 from app.repositories.db import now
 from app.services.orders import confirm, preview
 from app.ui.components import go, metrics, money, note, section, stamp, table, title
@@ -60,14 +62,29 @@ def new_request(db, user, role):
     )
     real = (
         st.radio(
-            "Способ разбора", ["Демо без LLM", "Внешняя LLM"], horizontal=True, index=0
+            "Способ разбора",
+            ["Демо без LLM", "Языковая модель"],
+            horizontal=True,
+            index=int(state.get("parsed_real", False)) if step == "edit" else 0,
+            disabled=step == "edit",
         )
-        == "Внешняя LLM"
+        == "Языковая модель"
     )
+    info = {
+        "docker": "MCP в Docker · без сети · снимок только для чтения",
+        "stdio": "MCP · локальный процесс",
+    }.get(mode(), "Проверьте MCP_MODE")
     if real:
-        st.caption(
-            "Обращение к настроенной модели может тарифицироваться. Используйте только синтетические данные."
-        )
+        try:
+            config = endpoint()
+            info = config.label + "   ·   " + info
+            if not config.local:
+                st.warning(
+                    "Удаленный API может тарифицироваться. Используйте только синтетические данные."
+                )
+        except ConfigurationError:
+            st.warning("Проверьте настройки LLM в .env или введите позиции вручную.")
+    st.caption(info)
     text = st.text_area(
         "Текст заявки",
         value=state.get("original", DEMO) if step == "edit" else DEMO,
@@ -85,7 +102,9 @@ def new_request(db, user, role):
                     if parse
                     else ([], None)
                 )
-            state.update(step="edit", draft=rows, error=err, original=text)
+            state.update(
+                step="edit", draft=rows, parsed_real=real, error=err, original=text
+            )
             st.rerun()
         section("Как проверить пример")
         note(

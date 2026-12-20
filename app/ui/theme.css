@@ -34,6 +34,7 @@ button p{font-weight:550}
 .grid td,.grid th{padding:13px 17px;border:none!important;text-align:left!important}
 .grid tr+tr td,.grid tbody tr:first-child td{border-top:1px solid #e8eef0!important}
 .grid th{font-weight:550;font-size:13px;color:var(--mute);background:#f9fbfc}
+.grid td:last-child{white-space:normal;overflow-wrap:anywhere}
 .grid td:first-child{font-weight:600}
 .grid tbody tr:hover{background:#f2f8f6}
 .pill{display:inline-block;font-size:12px;padding:4px 10px;border-radius:20px;font-weight:600;letter-spacing:.1px;background:#e6effc;color:#305884}
