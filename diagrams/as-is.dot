@@ -1,22 +1,55 @@
-digraph G {
-graph [bgcolor="white",nodesep=.26,ranksep=.29, pad=.08, splines=polyline]
-node [fontname="Liberation Sans",fontsize=15,shape=box,style="rounded,filled",fillcolor="#F4F5F6",margin=".15,.09"]
-edge [fontname="Liberation Sans",fontsize=13,arrowsize=.7]
-s[shape=circle,label="",width=.19,style=filled,fillcolor=black]
-z[shape=doublecircle,label="",width=.18,style=filled,fillcolor=black]
-a[label="Диспетчер принимает заявку на ближайшие 24 часа"]
-b[label="Проверяет до 40 позиций по данным склада"]
-c[label="Товара хватает?",shape=diamond,style=solid]
-e[label="Отказывает по позиции\nбез записи спроса"]
-f[label="Вводит позицию в систему\nскладского учёта"]
-g[label="",shape=diamond,width=.35,height=.31,style=solid]
-h[label="Есть ещё строки?",shape=diamond,style=solid]
-i[label="Есть заказ?",shape=diamond,style=solid]
-j[label="Руководство отдела задаёт приоритет"]
-k[label="Сотрудники передают документы на склад"]
-l[label="Склад отправляет товар и документы\nсобственным транспортом компании"]
-s->a->b->c
-c->e[label=" [нет]"]; c->f[label=" [да]"]
-e->g; f->g; g->h; h->c[label=" [да]"]; h->i[label=" [нет]"]
-i->j[label=" [да]"]; j->k->l->z; i->z[label=" [нет]"]
+// Render with neato -n2 -Tsvg
+digraph process {
+graph [layout=neato, bgcolor=white, pad=.025, splines=true, outputorder=nodesfirst];
+node [fixedsize=true,margin=0,penwidth=1.3,fontcolor=black];
+edge [arrowsize=.73,color="#243242",penwidth=1.55];
+  lane0 [label="",pos="75.5,483.5!",width=2.09722,height=13.43056,shape=box,style="filled",color="#A7B2BE",fillcolor="white",fontname="Liberation Sans",fontsize=16];
+  head0 [label="Клиент",pos="75.5,947!",width=2.09722,height=0.55556,shape=box,style="filled",color="#A7B2BE",fillcolor="#DEE5EB",fontname="Liberation Sans Bold",fontsize=16];
+  lane1 [label="",pos="313.5,483.5!",width=4.51389,height=13.43056,shape=box,style="filled",color="#A7B2BE",fillcolor="white",fontname="Liberation Sans",fontsize=16];
+  head1 [label="Диспетчер",pos="313.5,947!",width=4.51389,height=0.55556,shape=box,style="filled",color="#A7B2BE",fillcolor="#DEE5EB",fontname="Liberation Sans Bold",fontsize=16];
+  lane2 [label="",pos="551.5,483.5!",width=2.09722,height=13.43056,shape=box,style="filled",color="#A7B2BE",fillcolor="white",fontname="Liberation Sans",fontsize=16];
+  head2 [label="Руководитель",pos="551.5,947!",width=2.09722,height=0.55556,shape=box,style="filled",color="#A7B2BE",fillcolor="#DEE5EB",fontname="Liberation Sans Bold",fontsize=16];
+  lane3 [label="",pos="706.0,483.5!",width=2.19444,height=13.43056,shape=box,style="filled",color="#A7B2BE",fillcolor="white",fontname="Liberation Sans",fontsize=16];
+  head3 [label="Склад и доставка",pos="706.0,947!",width=2.19444,height=0.55556,shape=box,style="filled",color="#A7B2BE",fillcolor="#DEE5EB",fontname="Liberation Sans Bold",fontsize=16];
+  start [label="",pos="75,905!",width=0.20833,height=0.20833,shape=circle,style="filled",color="black",fillcolor="black",fontname="Liberation Sans",fontsize=1];
+  ask [label="Передать заявку\nс перечнем\nтоваров",pos="75,849!",width=1.88889,height=0.94444,shape=box,style="rounded,filled",color="#263647",fillcolor="#F5F7F9",fontname="Liberation Sans",fontsize=16];
+  take [label="Принять заявку на ближайшие\n24 часа (до 40 позиций)",pos="312,849!",width=3.51389,height=0.91667,shape=box,style="rounded,filled",color="#263647",fillcolor="#F5F7F9",fontname="Liberation Sans",fontsize=16];
+  read [label="Выбрать следующую позицию\nи проверить остаток на складе",pos="312,756!",width=3.36111,height=0.90278,shape=box,style="rounded,filled",color="#263647",fillcolor="#F5F7F9",fontname="Liberation Sans",fontsize=16];
+  stock [label="Товара хватает?",pos="312,673!",width=3.16667,height=0.97222,shape=diamond,style="filled",color="#263647",fillcolor="white",fontname="Liberation Sans",fontsize=15];
+  no [label="Сообщить клиенту\nоб отказе по всей\nпозиции",pos="232,575!",width=2.02778,height=1.08333,shape=box,style="rounded,filled",color="#263647",fillcolor="#F5F7F9",fontname="Liberation Sans",fontsize=15];
+  yes [label="Ввести позицию\nв складскую\nсистему",pos="391,575!",width=1.97222,height=1.08333,shape=box,style="rounded,filled",color="#263647",fillcolor="#F5F7F9",fontname="Liberation Sans",fontsize=15];
+  more [label="Остались\nнепроверенные\nпозиции?",pos="312,462!",width=4.00000,height=1.27778,shape=diamond,style="filled",color="#263647",fillcolor="white",fontname="Liberation Sans",fontsize=15];
+  any [label="Есть хотя бы одна\nдоступная позиция?",pos="312,332!",width=3.80556,height=1.26389,shape=diamond,style="filled",color="#263647",fillcolor="white",fontname="Liberation Sans",fontsize=15];
+  refuse [label="Получить отказ\nпо всем товарам.\nЗаказа нет",pos="75,332!",width=1.83333,height=1.05556,shape=box,style="rounded,filled",color="#263647",fillcolor="#F5F7F9",fontname="Liberation Sans",fontsize=15];
+  stop1 [label="",pos="75,257!",width=0.20833,height=0.20833,shape=doublecircle,style="filled",color="black",fillcolor="black",fontname="Liberation Sans",fontsize=1];
+  order [label="Оформить заказ из доступных\nпозиций в складской системе",pos="312,227!",width=3.61111,height=0.80556,shape=box,style="rounded,filled",color="#263647",fillcolor="#F5F7F9",fontname="Liberation Sans",fontsize=16];
+  priority [label="Назначить\nприоритет\nзаказа",pos="551,227!",width=1.86111,height=0.88889,shape=box,style="rounded,filled",color="#263647",fillcolor="#F5F7F9",fontname="Liberation Sans",fontsize=16];
+  docs [label="Подготовить документы\nи передать их на склад",pos="312,140!",width=3.61111,height=0.80556,shape=box,style="rounded,filled",color="#263647",fillcolor="#F5F7F9",fontname="Liberation Sans",fontsize=16];
+  ship [label="Собрать заказ\nи доставить его\nс документами",pos="706,140!",width=2.00000,height=1.13889,shape=box,style="rounded,filled",color="#263647",fillcolor="#F5F7F9",fontname="Liberation Sans",fontsize=16];
+  get [label="Получить заказ\nи документы",pos="75,63!",width=1.86111,height=0.63889,shape=box,style="rounded,filled",color="#263647",fillcolor="#F5F7F9",fontname="Liberation Sans",fontsize=16];
+  stop2 [label="",pos="75,16!",width=0.20833,height=0.20833,shape=doublecircle,style="filled",color="black",fillcolor="black",fontname="Liberation Sans",fontsize=1];
+  start -> ask [pos="e,75,883.0 75,897.5 75,897.5 75,891.0 75,891.0"];
+  ask -> take [pos="e,185.5,849 143.0,849 143.0,849 177.5,849 177.5,849"];
+  take -> read [pos="e,312,788.5 312,816.0 312,816.0 312,796.5 312,796.5"];
+  read -> stock [pos="e,312,708.0 312,723.5 312,723.5 312,716.0 312,716.0"];
+  stock -> no [pos="e,232,614.0 198.0,673 198.0,673 161,673 161,673 161,673 161,625 161,625 161,625 232,625 232,625 232,625 232,622.0 232,622.0"];
+  guard25 [label="Нет",pos="183,684!",width=0.47222,height=0.23611,shape=plaintext,style="solid",color="white",fillcolor="white",fontname="Liberation Sans Bold",fontsize=14];
+  stock -> yes [pos="e,391,614.0 426.0,673 426.0,673 462,673 462,673 462,673 462,625 462,625 462,625 391,625 391,625 391,625 391,622.0 391,622.0"];
+  guard26 [label="Да",pos="447,684!",width=0.47222,height=0.23611,shape=plaintext,style="solid",color="white",fillcolor="white",fontname="Liberation Sans Bold",fontsize=14];
+  no -> more [pos="e,168.0,462 232,536.0 232,536.0 232,520 232,520 232,520 168,520 168,520 168,520 168.0,470 168.0,470"];
+  yes -> more [pos="e,312,508.0 391,536.0 391,536.0 391,520 391,520 391,520 312,520 312,520 312,520 312,516.0 312,516.0"];
+  more -> read [pos="e,433.0,756 456.0,462 456.0,462 470,462 470,462 470,462 470,756 470,756 470,756 441.0,756 441.0,756"];
+  guard27 [label="Да",pos="448,479!",width=0.47222,height=0.23611,shape=plaintext,style="solid",color="white",fillcolor="white",fontname="Liberation Sans Bold",fontsize=14];
+  more -> any [pos="e,312,377.5 312,416.0 312,416.0 312,385.5 312,385.5"];
+  any -> order [pos="e,312,256.0 312,286.5 312,286.5 312,264.0 312,264.0"];
+  guard28 [label="Нет",pos="333,399!",width=0.47222,height=0.23611,shape=plaintext,style="solid",color="white",fillcolor="white",fontname="Liberation Sans Bold",fontsize=14];
+  guard29 [label="Да",pos="332,271!",width=0.47222,height=0.23611,shape=plaintext,style="solid",color="white",fillcolor="white",fontname="Liberation Sans Bold",fontsize=14];
+  any -> refuse [pos="e,141.0,332 175.0,332 175.0,332 149.0,332 149.0,332"];
+  guard30 [label="Нет",pos="158,347!",width=0.47222,height=0.23611,shape=plaintext,style="solid",color="white",fillcolor="white",fontname="Liberation Sans Bold",fontsize=14];
+  refuse -> stop1 [pos="e,75,264.5 75,294.0 75,294.0 75,272.5 75,272.5"];
+  order -> priority [pos="e,484.0,227 442.0,227 442.0,227 476.0,227 476.0,227"];
+  priority -> docs [pos="e,312,169.0 551,195.0 551,195.0 551,183 551,183 551,183 312,183 312,183 312,183 312,177.0 312,177.0"];
+  docs -> ship [pos="e,634.0,140 442.0,140 442.0,140 626.0,140 626.0,140"];
+  ship -> get [pos="e,142.0,63 706,99.0 706,99.0 706,63 706,63 706,63 150.0,63 150.0,63"];
+  get -> stop2 [pos="e,75,23.5 75,40.0 75,40.0 75,31.5 75,31.5"];
 }
