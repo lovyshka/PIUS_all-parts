@@ -7,15 +7,13 @@ digraph architecture {
   app [label="Приложение Python\nСервисы заказов и склада\nОболочка агента", pos="390,484!", width=4.44444, height=1.55556, shape=box, style="rounded,filled", color="#314354", fillcolor="#DDEFFD", fontname="Arial", fontsize=18];
   web -> app [pos="e,390,540 390,635 390,635 390,549 390,549"];
   http [label="HTTP", pos="453,588!", width=1.11111, height=0.41667, shape=plaintext, style="solid", color="#314354", fillcolor="white", fontname="Arial", fontsize=16];
-  llm [label="Модель LLM\nВнешний API\nпо выбору", pos="126,265!", width=3.08333, height=1.27778, shape=box, style="rounded,filled", color="#314354", fillcolor="white", fontname="Arial", fontsize=18];
-  mcp [label="Сервер MCP\nТри инструмента\nчтения", pos="654,265!", width=3.08333, height=1.27778, shape=box, style="rounded,filled", color="#314354", fillcolor="white", fontname="Arial", fontsize=18];
+  llm [label="Модель LLM\nЛокальный или\nудаленный API", pos="126,265!", width=3.08333, height=1.27778, shape=box, style="rounded,filled", color="#314354", fillcolor="white", fontname="Arial", fontsize=18];
+  mcp [label="MCP · процесс или\nDocker без сети\nЧтение снимка", pos="654,265!", width=3.08333, height=1.27778, shape=box, style="rounded,filled", color="#314354", fillcolor="white", fontname="Arial", fontsize=18];
   db [label="SQLite\nЗаявки, склад, документы,\nправила и журнал", pos="390,92!", width=4.30556, height=1.47222, shape=box, style="rounded,filled", color="#314354", fillcolor="#DFF2E6", fontname="Arial", fontsize=18];
   app -> llm [pos="e,126,311 230,484 230,484 126,484 126,484 126,484 126,320 126,320"];
-  api [label="HTTPS", pos="185,377!", width=1.11111, height=0.41667, shape=plaintext, style="solid", color="#314354", fillcolor="white", fontname="Arial", fontsize=16];
+  api [label="API", pos="185,377!", width=1.11111, height=0.41667, shape=plaintext, style="solid", color="#314354", fillcolor="white", fontname="Arial", fontsize=16];
   app -> mcp [pos="e,654,311 550,484 550,484 654,484 654,484 654,484 654,320 654,320"];
   pipe [label="stdio", pos="590,377!", width=1.11111, height=0.41667, shape=plaintext, style="solid", color="#314354", fillcolor="white", fontname="Arial", fontsize=16];
   app -> db [pos="e,390,145 390,428 390,428 390,154 390,154"];
   write [label="Чтение и запись", pos="302,197!", width=1.87500, height=0.41667, shape=plaintext, style="solid", color="#314354", fillcolor="white", fontname="Arial", fontsize=16];
-  mcp -> db [pos="e,545,92 654,219 654,219 654,92 654,92 654,92 554,92 554,92"];
-  read [label="Чтение", pos="703,160!", width=1.11111, height=0.41667, shape=plaintext, style="solid", color="#314354", fillcolor="white", fontname="Arial", fontsize=16];
 }

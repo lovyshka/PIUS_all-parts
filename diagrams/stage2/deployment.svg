@@ -44,9 +44,9 @@
 <g id="node6" class="node">
 <title>mcp</title>
 <path fill="#ddeffd" stroke="#314354" stroke-width="1.35" d="M706,-437C706,-437 440,-437 440,-437 434,-437 428,-431 428,-425 428,-425 428,-339 428,-339 428,-333 434,-327 440,-327 440,-327 706,-327 706,-327 712,-327 718,-333 718,-339 718,-339 718,-425 718,-425 718,-431 712,-437 706,-437"/>
-<text xml:space="preserve" text-anchor="middle" x="573" y="-396.4" font-family="Arial" font-size="18.00" fill="#172b3b">Дочерний процесс</text>
-<text xml:space="preserve" text-anchor="middle" x="573" y="-375.4" font-family="Arial" font-size="18.00" fill="#172b3b">MCP Python SDK</text>
-<text xml:space="preserve" text-anchor="middle" x="573" y="-354.4" font-family="Arial" font-size="18.00" fill="#172b3b">Доступ на чтение</text>
+<text xml:space="preserve" text-anchor="middle" x="573" y="-396.4" font-family="Arial" font-size="18.00" fill="#172b3b">MCP · процесс или Docker</text>
+<text xml:space="preserve" text-anchor="middle" x="573" y="-375.4" font-family="Arial" font-size="18.00" fill="#172b3b">Снимок каталога и остатков</text>
+<text xml:space="preserve" text-anchor="middle" x="573" y="-354.4" font-family="Arial" font-size="18.00" fill="#172b3b">Только чтение</text>
 </g>
 <!-- disk -->
 <g id="node7" class="node">
@@ -65,32 +65,27 @@
 <title>stdio</title>
 <text xml:space="preserve" text-anchor="middle" x="391" y="-402.18" font-family="Arial" font-size="16.00" fill="#172b3b">stdio</text>
 </g>
-<!-- read -->
-<g id="node10" class="node">
-<title>read</title>
-<text xml:space="preserve" text-anchor="middle" x="635" y="-489.18" font-family="Arial" font-size="16.00" fill="#172b3b">Чтение</text>
-</g>
 <!-- rw -->
-<g id="node11" class="node">
+<g id="node10" class="node">
 <title>rw</title>
 <text xml:space="preserve" text-anchor="middle" x="479" y="-504.18" font-family="Arial" font-size="16.00" fill="#172b3b">SQLite</text>
 </g>
 <!-- hint -->
-<g id="node12" class="node">
+<g id="node11" class="node">
 <title>hint</title>
 <text xml:space="preserve" text-anchor="middle" x="500" y="-221.18" font-family="Arial" font-size="16.00" fill="#172b3b">Деморежим работает без сети и ключей API.</text>
 </g>
 <!-- cloud -->
-<g id="node13" class="node">
+<g id="node12" class="node">
 <title>cloud</title>
 <path fill="white" stroke="#314354" stroke-width="1.35" d="M353,-92C353,-92 67,-92 67,-92 61,-92 55,-86 55,-80 55,-80 55,-12 55,-12 55,-6 61,0 67,0 67,0 353,0 353,0 359,0 365,-6 365,-12 365,-12 365,-80 365,-80 365,-86 359,-92 353,-92"/>
-<text xml:space="preserve" text-anchor="middle" x="210" y="-49.9" font-family="Arial" font-size="18.00" fill="#172b3b">Внешний API модели</text>
+<text xml:space="preserve" text-anchor="middle" x="210" y="-49.9" font-family="Arial" font-size="18.00" fill="#172b3b">Локальная или удаленная LLM</text>
 <text xml:space="preserve" text-anchor="middle" x="210" y="-28.9" font-family="Arial" font-size="18.00" fill="#172b3b">Только в режиме LLM</text>
 </g>
 <!-- https -->
-<g id="node14" class="node">
+<g id="node13" class="node">
 <title>https</title>
-<text xml:space="preserve" text-anchor="middle" x="260" y="-115.18" font-family="Arial" font-size="16.00" fill="#172b3b">HTTPS</text>
+<text xml:space="preserve" text-anchor="middle" x="260" y="-115.18" font-family="Arial" font-size="16.00" fill="#172b3b">API</text>
 </g>
 <!-- browser&#45;&gt;server -->
 <g id="edge1" class="edge">
@@ -105,22 +100,16 @@
 <polygon fill="#314354" stroke="#314354" stroke-width="1.55" points="417.45,-384.87 425.65,-382 417.45,-379.13 417.45,-384.87"/>
 </g>
 <!-- server&#45;&gt;disk -->
-<g id="edge4" class="edge">
+<g id="edge3" class="edge">
 <title>server&#45;&gt;disk</title>
 <path fill="none" stroke="#314354" stroke-width="1.55" d="M316,-437C316,-437 316,-503 316,-503 316,-503 392,-503 392,-503 392,-503 392,-593 392,-593 392,-593 419,-593 419,-593"/>
 <polygon fill="#314354" stroke="#314354" stroke-width="1.55" points="417.45,-595.87 425.65,-593 417.45,-590.13 417.45,-595.87"/>
 </g>
 <!-- server&#45;&gt;cloud -->
-<g id="edge5" class="edge">
+<g id="edge4" class="edge">
 <title>server&#45;&gt;cloud</title>
 <path fill="none" stroke="#314354" stroke-width="1.55" d="M210,-327C210,-327 210,-101 210,-101"/>
 <polygon fill="#314354" stroke="#314354" stroke-width="1.55" points="212.87,-102.55 210,-94.35 207.13,-102.55 212.87,-102.55"/>
-</g>
-<!-- mcp&#45;&gt;disk -->
-<g id="edge3" class="edge">
-<title>mcp&#45;&gt;disk</title>
-<path fill="none" stroke="#314354" stroke-width="1.55" d="M573,-437C573,-437 573,-538 573,-538"/>
-<polygon fill="#314354" stroke="#314354" stroke-width="1.55" points="570.13,-536.45 573,-544.65 575.87,-536.45 570.13,-536.45"/>
 </g>
 </g>
 </svg>

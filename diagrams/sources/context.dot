@@ -10,7 +10,7 @@ digraph architecture {
   dispatcher -> app [pos="e,225,360 125,515 125,515 125,360 125,360 125,360 216,360 216,360"];
   boss -> app [pos="e,390,421 390,515 390,515 390,430 390,430"];
   store -> app [pos="e,555,360 655,515 655,515 655,360 655,360 655,360 564,360 564,360"];
-  llm [label="Внешняя модель\nНеобязательный\nразбор текста", pos="125,144!", width=3.08333, height=1.27778, shape=box, style="rounded,filled", color="#314354", fillcolor="white", fontname="Arial", fontsize=18];
+  llm [label="Языковая модель\nНеобязательный\nразбор текста", pos="125,144!", width=3.08333, height=1.27778, shape=box, style="rounded,filled", color="#314354", fillcolor="white", fontname="Arial", fontsize=18];
   local [label="Учебный склад\nОстатки и реестр\nсертификатов", pos="390,144!", width=3.08333, height=1.27778, shape=box, style="rounded,filled", color="#314354", fillcolor="#DFF2E6", fontname="Arial", fontsize=18];
   client [label="Клиент\nИтог по заявке\nв журнале сообщений", pos="655,144!", width=3.08333, height=1.27778, shape=box, style="rounded,filled", color="#314354", fillcolor="#DFF2E6", fontname="Arial", fontsize=18];
   app -> llm [pos="e,125,190 285,299 285,299 285,251 285,251 285,251 125,251 125,251 125,251 125,199 125,199"];

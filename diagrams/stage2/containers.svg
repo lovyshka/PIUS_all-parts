@@ -40,16 +40,16 @@
 <title>llm</title>
 <path fill="white" stroke="#314354" stroke-width="1.35" d="M225,-272C225,-272 27,-272 27,-272 21,-272 15,-266 15,-260 15,-260 15,-192 15,-192 15,-186 21,-180 27,-180 27,-180 225,-180 225,-180 231,-180 237,-186 237,-192 237,-192 237,-260 237,-260 237,-266 231,-272 225,-272"/>
 <text xml:space="preserve" text-anchor="middle" x="126" y="-240.4" font-family="Arial" font-size="18.00" fill="#172b3b">Модель LLM</text>
-<text xml:space="preserve" text-anchor="middle" x="126" y="-219.4" font-family="Arial" font-size="18.00" fill="#172b3b">Внешний API</text>
-<text xml:space="preserve" text-anchor="middle" x="126" y="-198.4" font-family="Arial" font-size="18.00" fill="#172b3b">по выбору</text>
+<text xml:space="preserve" text-anchor="middle" x="126" y="-219.4" font-family="Arial" font-size="18.00" fill="#172b3b">Локальный или</text>
+<text xml:space="preserve" text-anchor="middle" x="126" y="-198.4" font-family="Arial" font-size="18.00" fill="#172b3b">удаленный API</text>
 </g>
 <!-- mcp -->
 <g id="node6" class="node">
 <title>mcp</title>
 <path fill="white" stroke="#314354" stroke-width="1.35" d="M753,-272C753,-272 555,-272 555,-272 549,-272 543,-266 543,-260 543,-260 543,-192 543,-192 543,-186 549,-180 555,-180 555,-180 753,-180 753,-180 759,-180 765,-186 765,-192 765,-192 765,-260 765,-260 765,-266 759,-272 753,-272"/>
-<text xml:space="preserve" text-anchor="middle" x="654" y="-240.4" font-family="Arial" font-size="18.00" fill="#172b3b">Сервер MCP</text>
-<text xml:space="preserve" text-anchor="middle" x="654" y="-219.4" font-family="Arial" font-size="18.00" fill="#172b3b">Три инструмента</text>
-<text xml:space="preserve" text-anchor="middle" x="654" y="-198.4" font-family="Arial" font-size="18.00" fill="#172b3b">чтения</text>
+<text xml:space="preserve" text-anchor="middle" x="654" y="-240.4" font-family="Arial" font-size="18.00" fill="#172b3b">MCP · процесс или</text>
+<text xml:space="preserve" text-anchor="middle" x="654" y="-219.4" font-family="Arial" font-size="18.00" fill="#172b3b">Docker без сети</text>
+<text xml:space="preserve" text-anchor="middle" x="654" y="-198.4" font-family="Arial" font-size="18.00" fill="#172b3b">Чтение снимка</text>
 </g>
 <!-- db -->
 <g id="node7" class="node">
@@ -62,7 +62,7 @@
 <!-- api -->
 <g id="node8" class="node">
 <title>api</title>
-<text xml:space="preserve" text-anchor="middle" x="185" y="-332.17" font-family="Arial" font-size="16.00" fill="#172b3b">HTTPS</text>
+<text xml:space="preserve" text-anchor="middle" x="185" y="-332.17" font-family="Arial" font-size="16.00" fill="#172b3b">API</text>
 </g>
 <!-- pipe -->
 <g id="node9" class="node">
@@ -73,11 +73,6 @@
 <g id="node10" class="node">
 <title>write</title>
 <text xml:space="preserve" text-anchor="middle" x="302" y="-152.17" font-family="Arial" font-size="16.00" fill="#172b3b">Чтение и запись</text>
-</g>
-<!-- read -->
-<g id="node11" class="node">
-<title>read</title>
-<text xml:space="preserve" text-anchor="middle" x="703" y="-115.17" font-family="Arial" font-size="16.00" fill="#172b3b">Чтение</text>
 </g>
 <!-- web&#45;&gt;app -->
 <g id="edge1" class="edge">
@@ -102,12 +97,6 @@
 <title>app&#45;&gt;db</title>
 <path fill="none" stroke="#314354" stroke-width="1.55" d="M390,-389C390,-389 390,-115 390,-115"/>
 <polygon fill="#314354" stroke="#314354" stroke-width="1.55" points="392.87,-116.55 390,-108.35 387.13,-116.55 392.87,-116.55"/>
-</g>
-<!-- mcp&#45;&gt;db -->
-<g id="edge5" class="edge">
-<title>mcp&#45;&gt;db</title>
-<path fill="none" stroke="#314354" stroke-width="1.55" d="M654,-180C654,-180 654,-53 654,-53 654,-53 554,-53 554,-53"/>
-<polygon fill="#314354" stroke="#314354" stroke-width="1.55" points="555.55,-50.13 547.35,-53 555.55,-55.87 555.55,-50.13"/>
 </g>
 </g>
 </svg>

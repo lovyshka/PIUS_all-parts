@@ -7,18 +7,16 @@ digraph architecture {
   macTitle [label="Mac с Apple Silicon  ·  Python 3.12  ·  виртуальное окружение", pos="390,744!", width=7.62500, height=0.41667, shape=plaintext, style="solid", color="#314354", fillcolor="white", fontname="Arial", fontsize=16];
   browser [label="Chrome или Safari\nЛокальный интерфейс", pos="210,640!", width=4.02778, height=1.27778, shape=box, style="rounded,filled", color="#314354", fillcolor="white", fontname="Arial", fontsize=18];
   server [label="Streamlit\n127.0.0.1:8501\nСервисы приложения", pos="210,429!", width=4.02778, height=1.52778, shape=box, style="rounded,filled", color="#314354", fillcolor="#DDEFFD", fontname="Arial", fontsize=18];
-  mcp [label="Дочерний процесс\nMCP Python SDK\nДоступ на чтение", pos="573,429!", width=4.02778, height=1.52778, shape=box, style="rounded,filled", color="#314354", fillcolor="#DDEFFD", fontname="Arial", fontsize=18];
+  mcp [label="MCP · процесс или Docker\nСнимок каталога и остатков\nТолько чтение", pos="573,429!", width=4.02778, height=1.52778, shape=box, style="rounded,filled", color="#314354", fillcolor="#DDEFFD", fontname="Arial", fontsize=18];
   disk [label="Файл на диске\ndata  ·  demo.sqlite3", pos="573,640!", width=4.02778, height=1.27778, shape=box, style="rounded,filled", color="#314354", fillcolor="#DFF2E6", fontname="Arial", fontsize=18];
   browser -> server [pos="e,210,484 210,594 210,594 210,493 210,493"];
   url [label="HTTP", pos="260,540!", width=1.11111, height=0.41667, shape=plaintext, style="solid", color="#314354", fillcolor="white", fontname="Arial", fontsize=16];
   server -> mcp [pos="e,428,429 355,429 355,429 419,429 419,429"];
   stdio [label="stdio", pos="391,455!", width=1.11111, height=0.41667, shape=plaintext, style="solid", color="#314354", fillcolor="white", fontname="Arial", fontsize=16];
-  mcp -> disk [pos="e,573,594 573,484 573,484 573,585 573,585"];
-  read [label="Чтение", pos="635,542!", width=1.11111, height=0.41667, shape=plaintext, style="solid", color="#314354", fillcolor="white", fontname="Arial", fontsize=16];
   server -> disk [pos="e,428,640 316,484 316,484 316,550 316,550 316,550 392,550 392,550 392,550 392,640 392,640 392,640 419,640 419,640"];
   rw [label="SQLite", pos="479,557!", width=1.11111, height=0.41667, shape=plaintext, style="solid", color="#314354", fillcolor="white", fontname="Arial", fontsize=16];
   hint [label="Деморежим работает без сети и ключей API.", pos="500,274!", width=5.12500, height=0.41667, shape=plaintext, style="solid", color="#314354", fillcolor="white", fontname="Arial", fontsize=16];
-  cloud [label="Внешний API модели\nТолько в режиме LLM", pos="210,93!", width=4.30556, height=1.27778, shape=box, style="rounded,filled", color="#314354", fillcolor="white", fontname="Arial", fontsize=18];
+  cloud [label="Локальная или удаленная LLM\nТолько в режиме LLM", pos="210,93!", width=4.30556, height=1.27778, shape=box, style="rounded,filled", color="#314354", fillcolor="white", fontname="Arial", fontsize=18];
   server -> cloud [pos="e,210,139 210,374 210,374 210,148 210,148"];
-  https [label="HTTPS", pos="260,168!", width=1.11111, height=0.41667, shape=plaintext, style="solid", color="#314354", fillcolor="white", fontname="Arial", fontsize=16];
+  https [label="API", pos="260,168!", width=1.11111, height=0.41667, shape=plaintext, style="solid", color="#314354", fillcolor="white", fontname="Arial", fontsize=16];
 }
