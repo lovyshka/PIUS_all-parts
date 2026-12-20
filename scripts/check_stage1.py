@@ -37,21 +37,55 @@ def rows(doc, prefix, count, width):
     return {r[0]: r[1:] for r in result}
 
 
+def activity(name, svg, edges):
+    nodes = {
+        group.findtext('{*}title'): ' '.join(
+            ' '.join(t.text.split()) for t in group.findall('{*}text'))
+        for group in svg.findall('.//{*}g[@class="node"]')
+    }
+    text = ' '.join(nodes.values())
+    check(not re.search(r'\bP\d+\b|[Ёё—–]', text), f'{name}: проверьте подписи')
+    _, _, w, h = map(float, svg.attrib['viewBox'].split())
+    size = min(float(t.attrib['font-size']) for t in svg.findall('.//{*}text'))
+    check(w < h and 165 * h / w <= 230 and size * 165 * 72 / (25.4 * w) >= 9,
+          f'{name}: размер или шрифт не подходит для А4')
+
+    # Допустимые пути для полной доступности, частичного и полного отказа.
+    if name == 'as-is':
+        prefix = 'start request input stock all '
+        success = 'merge order priority docs send delivery received finish'
+        paths = [prefix + success, prefix + 'missing any ' + success,
+                 prefix + 'missing any refused stop']
+    else:
+        prefix = 'start request input parse stock summary confirm record any '
+        # Если доступны все позиции, действие record не создает записей.
+        paths = [prefix + 'order priority notify send delivery received finish',
+                 prefix + 'refused stop']
+    expected = set()
+    for path in paths:
+        steps = path.split()
+        expected.update(zip(steps, steps[1:]))
+    check(edges == Counter(expected), f'{name}: нарушен путь заказа или отказа')
+    check(nodes.get('anyYes') == 'Да' and nodes.get('anyNo', '').startswith('Нет'),
+          f'{name}: проверьте условия отгрузки')
+    if name == 'as-is':
+        check(nodes.get('allYes') == 'Да' and nodes.get('allNo') == 'Нет',
+              'AS-IS: проверьте условия наличия')
+    return set(nodes.values())
+
+
 def diagrams():
-    # Два узла P06 - сверка плана и выпуск единого заказа.
-    operations = {'as-is': [], 'to-be': [1, 2, 3, 4, 5, 6, 6],
-                  'fulfillment': [7, 8], 'management': [9],
-                  'context': [], 'containers': []}
-    for name, ids in operations.items():
-        base = ROOT / 'diagrams'
-        stage = 'stage2' if name in ('context', 'containers') else 'stage1'
+    base = ROOT / 'diagrams'
+    stages = {'as-is': 'stage1', 'to-be': 'stage1',
+              'context': 'stage2', 'containers': 'stage2'}
+    files = {base / 'sources' / f'{name}.dot' for name in stages}
+    files.update(base / stage / f'{name}.svg' for name, stage in stages.items())
+    actual = {p for p in base.rglob('*') if p.is_file() and not p.name.startswith('.')}
+    check(actual == files, f'Проверьте состав diagrams: {actual ^ files}')
+    for name, stage in stages.items():
         dot = (base / 'sources' / f'{name}.dot').read_text(encoding='utf-8')
         svg = ET.parse(base / stage / f'{name}.svg').getroot()
         check('digraph' in dot and svg.tag.endswith('}svg'), name)
-        expected = Counter(f'P{i:02}' for i in ids)
-        for source in (dot, ' '.join(svg.itertext())):
-            check(Counter(re.findall(r'\bP\d+\b', source)) == expected,
-                  f'{name}: нарушен состав операций')
         # В исходниках с фиксированными координатами каждая дуга задана явно.
         edges = Counter(re.findall(r'(\w+)\s*->\s*(\w+)', dot))
         rendered = Counter()
@@ -65,6 +99,26 @@ def diagrams():
         texts = Counter(" ".join((item.text or '').split()) for item in svg.findall('.//{*}text'))
         check(labels == texts, f'{name}: подписи DOT и SVG различаются')
 
+        if stage == 'stage1':
+            actions = activity(name, svg, edges)
+            if name == 'to-be':
+                target_actions = actions
+    return target_actions
+
+
+def operation_map(doc, spec, matrix, actions):
+    mapping = rows(doc, 'P', 9, 3)
+    for code, (description, refs) in mapping.items():
+        check(code in spec, f'{code}: нет описания в спецификации')
+        required = {e for e, row in matrix.items() if row[0] == code}
+        check(Counter(refs.split(', ')) == Counter(required),
+              f'{code}: требования не совпадают с матрицей')
+        if code in ('P01', 'P09'):
+            check(description.startswith('Только в тексте.'), f'{code}: нет описания')
+        else:
+            for label in description.split(' / '):
+                check(label in actions, f'{code}: нет действия «{label}» в TO-BE')
+
 
 def main():
     docs = {}
@@ -77,7 +131,7 @@ def main():
                 target = (path.parent / link.split('#')[0]).resolve()
                 check(ROOT in target.parents and target.is_file(), f'{name}: {link}')
 
-    diagrams()
+    actions = diagrams()
     rows(docs['constitution.md'], 'C', 7, 2)
     spec = docs[SPEC]
     rows(spec, 'N', 5, 4)
@@ -100,6 +154,7 @@ def main():
         check(req[e][2] == ac, f'{e}: ожидается {ac}')
         expected = [f'P{p:02}', MODULES[p - 1], ac, owners[e]]
         check(matrix[e] == expected, f'{e}: ожидается {expected}')
+    operation_map(docs[TRACE], spec, matrix, actions)
     print('G1: комплект, диаграммы, ссылки, 6 KPI, 5 шаблонов и 18 связей проверены.')
 
 
