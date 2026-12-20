@@ -1,0 +1,12 @@
+digraph G {
+graph [bgcolor="white",nodesep=.26,ranksep=.29, pad=.08, splines=polyline]
+node [fontname="Liberation Sans",fontsize=15,shape=box,style="rounded,filled",fillcolor="#F4F5F6",margin=".15,.09"]
+edge [fontname="Liberation Sans",fontsize=13,arrowsize=.7]
+a[label="Диспетчер отдела\n[Пользователь]"]
+b[label="Руководитель отдела\n[Пользователь]"]
+c[label="ИУС оптовых продаж\n[Проектируемая система]",penwidth=2]
+d[label="Складской учёт\n[Внешняя система]"]
+e[label="Языковая модель\n[Внешний сервис]"]
+a->c[label=" Заявки и документы"]; b->c[label=" Приоритет и отчёты"]
+c->d[label=" Запрос остатков, заказ"]; c->e[label=" Запрос черновика"]
+}

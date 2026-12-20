@@ -1,0 +1,22 @@
+digraph G {
+graph [bgcolor="white",nodesep=.26,ranksep=.29, pad=.08, splines=polyline]
+node [fontname="Liberation Sans",fontsize=15,shape=box,style="rounded,filled",fillcolor="#F4F5F6",margin=".15,.09"]
+edge [fontname="Liberation Sans",fontsize=13,arrowsize=.7]
+s[shape=circle,label="",width=.19,style=filled,fillcolor=black]
+z[shape=doublecircle,label="",width=.18,style=filled,fillcolor=black]
+a[label="Диспетчер принимает заявку на ближайшие 24 часа"]
+b[label="Проверяет до 40 позиций по данным склада"]
+c[label="Товара хватает?",shape=diamond,style=solid]
+e[label="Отказывает по позиции\nбез записи спроса"]
+f[label="Вводит позицию в систему\nскладского учёта"]
+g[label="",shape=diamond,width=.35,height=.31,style=solid]
+h[label="Есть ещё строки?",shape=diamond,style=solid]
+i[label="Есть заказ?",shape=diamond,style=solid]
+j[label="Руководство отдела задаёт приоритет"]
+k[label="Сотрудники передают документы на склад"]
+l[label="Склад отправляет товар и документы\nсобственным транспортом компании"]
+s->a->b->c
+c->e[label=" [нет]"]; c->f[label=" [да]"]
+e->g; f->g; g->h; h->c[label=" [да]"]; h->i[label=" [нет]"]
+i->j[label=" [да]"]; j->k->l->z; i->z[label=" [нет]"]
+}
