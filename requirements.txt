@@ -1,0 +1,8 @@
+streamlit==1.51.0
+pandas==2.3.3
+mcp==1.21.2
+httpx==0.28.1
+pytest==8.4.2
+python-dotenv==1.2.1
+pydantic==2.12.4
+pydantic-settings==2.11.0
