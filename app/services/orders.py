@@ -36,7 +36,11 @@ def allocate(db, lines, main, seconds):
     for attempt in range(4):
         try:
             rows = inventory(db)
-            if not rows:
+            known = {(r["product"], r["warehouse"]) for r in rows}
+            warehouses = [r[0] for r in db.execute("SELECT code FROM warehouses")]
+            if not rows or any(
+                (code, w) not in known for code, _ in lines for w in warehouses
+            ):
                 raise ConnectionError
             break
         except (sqlite3.OperationalError, ConnectionError):

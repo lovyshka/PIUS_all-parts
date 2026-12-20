@@ -209,3 +209,15 @@ def test_stock_read_only(db, user):
     assert get(db, "SELECT count(DISTINCT warehouse) FROM available") == 3
     with pytest.raises(sqlite3.DatabaseError):
         db.execute("UPDATE stock SET quantity=7")
+
+
+def test_forty_products_and_missing_data(db):
+    codes = [(r[0], 1) for r in db.execute("SELECT code FROM products LIMIT 40")]
+    assert len(codes) == 40
+    n = draft(db, codes)
+    assert get(db, "SELECT COUNT(*) FROM items WHERE request=?", n) == 40
+    with db:
+        db.execute("DELETE FROM stock WHERE product='P01' AND warehouse='В'")
+    with pytest.raises(ConnectionError):
+        o.confirm(db, D, n, 1)
+    assert not get(db, "SELECT COUNT(*) FROM refusals WHERE request=?", n)

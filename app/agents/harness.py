@@ -210,6 +210,12 @@ async def recognize(db, user, text, real=False):
             raise ValueError
         for row in rows:
             product = next(p for p in catalog if p["code"] == row.code)
+            name = product["name"].lower()
+            if not any(
+                re.search(rf"\b{re.escape(form)}\b", row.quote, re.I)
+                for form in (name, FORMS.get(name, name))
+            ):
+                raise ValueError
             if row.quote not in text or not re.search(rf"\b{row.qty}\b", row.quote):
                 raise ValueError
             result = await tools.call("search_products", query=product["name"])
